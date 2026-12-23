@@ -8,8 +8,10 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import './styles/app.css';
 import { App } from './App';
 import { restoreLocalPrefs } from './state/auth';
+import { startAnalytics } from './lib/analytics';
 
 restoreLocalPrefs();
+if (import.meta.env.PROD) startAnalytics();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   // reload once when a new version takes control, so users never stay on an old build

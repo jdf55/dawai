@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BellRing, Camera, Bot, ShieldCheck, TriangleAlert, HeartHandshake, Lock } from 'lucide-react';
 import { useAuth } from '../state/auth';
 import { Spinner } from '../components/ui';
+import { countPublicPage } from '../lib/analytics';
 
 export function GoogleG() {
   return (
@@ -25,6 +26,7 @@ const FEATURES = [
 ];
 
 export function Landing() {
+  useEffect(() => { countPublicPage('/'); }, []);
   const { signIn } = useAuth();
   const [busy, setBusy] = useState(false);
   const go = async () => { setBusy(true); try { await signIn(); } catch { setBusy(false); } };

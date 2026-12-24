@@ -1,4 +1,4 @@
-import { inject, type BeforeSendEvent } from '@vercel/analytics';
+import { inject, pageview, type BeforeSendEvent } from '@vercel/analytics';
 
 /** The only pages we count. Everything behind sign-in is health-related, so it is never reported. */
 const PUBLIC_PAGES = new Set(['/', '/privacy', '/terms']);
@@ -12,5 +12,11 @@ export function publicPageOnly(event: BeforeSendEvent): BeforeSendEvent | null {
 }
 
 export function startAnalytics() {
-  inject({ beforeSend: publicPageOnly });
+  // Pages report themselves: automatic tracking misses visitors redirected from /today to the landing page.
+  inject({ beforeSend: publicPageOnly, disableAutoTrack: true });
+}
+
+/** Called by a public page when it is actually shown. */
+export function countPublicPage(path: '/' | '/privacy' | '/terms') {
+  pageview({ path, route: path });
 }

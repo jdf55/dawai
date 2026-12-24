@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { countPublicPage } from '../lib/analytics';
 
 const PRIVACY_UPDATED = '24 ديسمبر 2026';
 const TERMS_UPDATED = '4 ديسمبر 2026';
@@ -110,6 +112,7 @@ function Terms() {
 
 export function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
   const nav = useNavigate();
+  useEffect(() => { countPublicPage(`/${kind}`); }, [kind]);
   return (
     <main className="page no-nav">
       <header className="topbar">
